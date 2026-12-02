@@ -10,7 +10,7 @@
 - Extraction inspection, table cell views, paginated chunks, JSON query export and privacy-conscious timing traces.
 - Nine fictional investment/cross-domain documents and 40 scored development cases, separate from the original six examples.
 - Installable wheel with bundled assets, CLI, health check, Docker Compose and expanded CI configuration.
-- Local Windows validation: 82 tests pass. No new live Gemini, Docker or remote CI result is claimed.
+- Validation: 82 tests and 40 development cases pass on Windows/Ubuntu; Docker image build and offline evaluation pass in [CI](https://github.com/Andres-Vallejo/DocuguIA/actions/runs/46935181343). New live Gemini answer quality remains unevaluated.
 
 ## 0.2.0 — 2026-11-25
 

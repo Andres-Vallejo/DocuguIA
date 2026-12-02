@@ -8,7 +8,8 @@
 - Compilación Python y sintaxis JavaScript verificadas.
 - Wheel construido e instalado en un directorio separado del repositorio, reutilizando las dependencias del entorno de pruebas: interfaz y recursos estáticos disponibles, carga de 15 ejemplos, consulta con cita y 40 casos aprobados. Inspección del paquete: sin `.env`, bases de datos ni resultados locales. No se presenta como instalación de dependencias en un sistema operativo nuevo.
 - No se enviaron documentos de trabajo a Google en esta actualización. La nueva conexión asíncrona se verifica con transporte simulado; no se afirma una ejecución real de Gemini.
-- Docker no está instalado localmente. El Dockerfile/Compose y el trabajo de CI se han preparado; no se afirma que hayan ejecutado ni que la nueva versión ya esté validada remotamente en Linux.
+- Publicación 0.3 verificada en [GitHub Actions](https://github.com/Andres-Vallejo/DocuguIA/actions/runs/46935181343): instalación, **82 pruebas**, evaluación anterior (10 comprobaciones), evaluación ampliada (**40/40**) y construcción wheel aprobadas en **Windows y Ubuntu**. El trabajo Docker construyó la imagen y ejecutó la evaluación ampliada con **40/40**.
+- Docker no está instalado localmente; la validación del contenedor corresponde a CI, sin afirmar un despliegue público ni una prueba de sus endpoints en Docker.
 
 ## Registro histórico: versión 0.2.0
 

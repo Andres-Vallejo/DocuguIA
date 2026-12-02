@@ -18,7 +18,7 @@ A local document assistant built with **Python, FastAPI, SQLite FTS5/BM25 and Ge
 - **Reviewable results:** inspect extracted content, compare conflicting values across versions and export a query with its filters and sources.
 - **Stronger engineering checks:** asynchronous provider requests, numerical quotation checks, timing traces, bundled wheel assets and reproducible offline evaluation.
 
-**Measured locally:** 82 automated tests and 40 synthetic development cases pass with zero real provider calls. The [recorded evaluation](evaluation/structured_baseline.json) includes per-case outcomes and corpus/case hashes; see the [evaluation methodology](docs/EVALUACION.md) for scope and limitations.
+**Validated on Windows and Ubuntu:** 82 automated tests and 40 synthetic development cases pass with zero real provider calls. The Docker image also builds and passes the offline evaluation in [GitHub Actions](https://github.com/Andres-Vallejo/DocuguIA/actions/runs/46935181343). The [recorded evaluation](evaluation/structured_baseline.json) includes per-case outcomes and corpus/case hashes; see the [evaluation methodology](docs/EVALUACION.md) for scope and limitations.
 
 ## Features
 
@@ -85,7 +85,7 @@ Open [DocuguIA](http://127.0.0.1:8765), click **Cargar ejemplo**, then ask:
 
 The six demo documents are completely fictional. No work documents or private data are included.
 
-In **Documentos**, click **Expediente de inversión ficticio** to load nine additional documents. The app selects project **Aurora**, current versions and local mode. Ask “¿Cuántos equipos se pide para Amazonía?”: the fictional explicit total is **23**, cited to **page 2, section 2**, with expandable table cells. Ask about switches with **Actuales y borradores** to see the example's conflicting values. These invented figures are unrelated to the user's real procurement documents.
+In **Documentos**, click **Expediente de inversión ficticio** to load nine additional documents. The app selects project **Aurora**, current versions and local mode. Ask “¿Cuántos equipos se pide para Amazonía?”: the fictional explicit total is **23**, cited to **page 2, section 2**, with expandable table cells. Ask about switches with **Actuales y borradores** to see the example's conflicting values. All figures were invented for this example; no real procurement records are included.
 
 ## Optional Gemini setup
 
@@ -127,15 +127,16 @@ python -m app.cli evaluate --output evaluation/results-v03.json
 python -m app.cli doctor
 ```
 
-Use the activated environment or its Python executable. **82 automated tests pass locally on Windows** using synthetic documents and mocked providers. The expanded development evaluation passes **40/40 cases**, including **32/32 explicit table answers** and **34/34 literal citation/location checks**, with zero API calls. The original evaluation remains 10 checks plus 3 pending live-generation cases. These development cases were used during implementation; they are **not held out** and do not measure general RAG or Gemini accuracy. The linked [Windows/Ubuntu CI run](https://github.com/Andres-Vallejo/DocuguIA/actions/runs/45724743839) validates the older 0.2 release; 0.3 CI is configured but not yet run remotely.
+Use the activated environment or its Python executable. **82 automated tests pass on Windows and Ubuntu** using synthetic documents and mocked providers. The expanded development evaluation passes **40/40 cases**, including **32/32 explicit table answers** and **34/34 literal citation/location checks**, with zero API calls. The original evaluation remains 10 checks plus 3 pending live-generation cases. These development cases were used during implementation; they are **not held out** and do not measure general RAG or Gemini accuracy. [GitHub Actions for version 0.3](https://github.com/Andres-Vallejo/DocuguIA/actions/runs/46935181343) passed installation, tests, both evaluations and wheel builds on Windows/Ubuntu, plus a Docker image build and offline evaluation.
 
 | Check | Observed result | Evidence |
 | --- | --- | --- |
-| Automated regression tests | 82 passed on Windows, Python 3.12.10 | [Tests](tests/) · [Validation record](docs/VALIDACION.md) |
+| Automated regression tests | 82 passed on Windows/Ubuntu, Python 3.12 | [CI logs](https://github.com/Andres-Vallejo/DocuguIA/actions/runs/46935181343) · [Tests](tests/) · [Validation record](docs/VALIDACION.md) |
 | Synthetic development scenarios | 40/40 passed, zero API calls | [Case results](evaluation/structured_baseline.json) · [Reference cases](evaluation/structured_cases.json) |
 | Explicit table values and scope | 32/32 correct in these examples | [Evaluation runner](evaluation/benchmark.py) |
 | Literal citations and expected locations | 34/34 passed where claims were produced | [Methodology and limits](docs/EVALUACION.md) |
 | Retrieval on 35 evidence-labeled questions | Recall@6 = 1.0; MRR@6 = 1.0 | [Recorded metrics](evaluation/structured_baseline.json) |
+| Docker image build and offline evaluation | Build succeeded; 40/40 cases passed | [Docker CI job](https://github.com/Andres-Vallejo/DocuguIA/actions/runs/46935181343/job/143654791172) |
 | Installed wheel outside the checkout | UI, examples, query and evaluation passed | [Validation record](docs/VALIDACION.md) |
 
 These small development-set results are not an independent accuracy estimate. Real Gemini answer quality, semantic citation support and scanned-document OCR are outside this evaluation.
@@ -162,7 +163,7 @@ Local state is in ignored `data/`: SQLite, originals, reference PDFs and answer 
 
 </details>
 
-Run `docker compose up --build` or build with `docker build -t docuguia .` and bind locally with `docker run --rm -p 127.0.0.1:8765:8765 -v docuguia-data:/home/appuser/.docuguia docuguia`. The volume persists the local database and UI-saved key. The image omits LibreOffice, so Word keeps paragraph/table references. **Docker is not installed in the author's current environment; the container has not been executed locally.** A CI container check is configured separately.
+Run `docker compose up --build` or build with `docker build -t docuguia .` and bind locally with `docker run --rm -p 127.0.0.1:8765:8765 -v docuguia-data:/home/appuser/.docuguia docuguia`. The volume persists the local database and UI-saved key. The image omits LibreOffice, so Word keeps paragraph/table references. The image build and its offline evaluation passed in [GitHub Actions](https://github.com/Andres-Vallejo/DocuguIA/actions/runs/46935181343/job/143654791172). Docker is not installed on the author's Windows machine; local container serving and multi-user deployment are not claimed.
 
 ## Next improvements
 
