@@ -22,7 +22,7 @@ REGIONS = [('Amazonía', 9, 14), ('Orinoquía', 7, 11), ('Caribe', 12, 18),
 
 def csv_file(name, rows):
     with (DEST / name).open('w', encoding='utf-8', newline='') as f:
-        csv.writer(f).writerows(rows)
+        csv.writer(f, lineterminator='\n').writerows(rows)
 
 
 styles = getSampleStyleSheet()

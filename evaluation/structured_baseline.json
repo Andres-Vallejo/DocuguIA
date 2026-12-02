@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-02T17:03:14.885179+00:00",
+  "generated_at": "2026-12-02T17:07:19.727955+00:00",
   "version": "0.3.0",
   "kind": "synthetic_development_evaluation",
   "api_calls": 0,
-  "corpus_sha256": "2e118080e7316f1ea2c7b258791acd74a1176dfb99f6d18589afc08791d62b83",
+  "corpus_sha256": "3f11277bbed383ce2cd83f358b9240293841755d17a8e976369be3148aaf3c76",
   "cases_sha256": "5e61d88e3ab2402bb343c2ebc07b0a2cf7e42110d6ff6e6bd9d8b347aa1b36f2",
   "passed": 40,
   "total": 40,
@@ -32,7 +32,7 @@
       "status": "answered",
       "rank": 1,
       "failures": [],
-      "elapsed_ms": 16,
+      "elapsed_ms": 0,
       "retrieved_files": [
         "cantidades_actual.pdf",
         "cantidades_actual.pdf",
@@ -80,7 +80,7 @@
       "status": "answered",
       "rank": 1,
       "failures": [],
-      "elapsed_ms": 0,
+      "elapsed_ms": 15,
       "retrieved_files": [
         "cantidades_actual.pdf",
         "cantidades_actual.pdf",
@@ -208,7 +208,7 @@
       "status": "answered",
       "rank": 1,
       "failures": [],
-      "elapsed_ms": 15,
+      "elapsed_ms": 0,
       "retrieved_files": [
         "cantidades_actual.pdf",
         "cantidades_actual.pdf",
@@ -400,7 +400,7 @@
       "status": "answered",
       "rank": 1,
       "failures": [],
-      "elapsed_ms": 0,
+      "elapsed_ms": 16,
       "retrieved_files": [
         "presupuesto.csv",
         "operacion.md",
@@ -448,7 +448,7 @@
       "status": "answered",
       "rank": 1,
       "failures": [],
-      "elapsed_ms": 0,
+      "elapsed_ms": 15,
       "retrieved_files": [
         "presupuesto.csv",
         "plazos.docx",
@@ -480,7 +480,7 @@
       "status": "answered",
       "rank": 1,
       "failures": [],
-      "elapsed_ms": 16,
+      "elapsed_ms": 0,
       "retrieved_files": [
         "salud.csv",
         "salud.csv"
@@ -526,7 +526,7 @@
       "status": "conflict",
       "rank": null,
       "failures": [],
-      "elapsed_ms": 0,
+      "elapsed_ms": 15,
       "retrieved_files": [
         "cantidades_actual.pdf",
         "cantidades_borrador.csv",
@@ -605,7 +605,7 @@
       "status": "insufficient",
       "rank": null,
       "failures": [],
-      "elapsed_ms": 16,
+      "elapsed_ms": 0,
       "retrieved_files": []
     },
     {
