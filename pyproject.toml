@@ -1,6 +1,6 @@
 [project]
 name = "docuguia"
-version = "0.2.0"
+version = "0.3.0"
 description = "Local document assistant with source citations, table-aware retrieval and Gemini"
 readme = "README.md"
 license = "MIT"
@@ -17,10 +17,16 @@ Issues = "https://github.com/Andres-Vallejo/docuguia/issues"
 dev = ["pytest==9.2.0"]
 
 [tool.setuptools]
-packages = ["app"]
+packages = ["app", "demo", "evaluation"]
+include-package-data = false
 
 [tool.setuptools.package-data]
 app = ["static/*"]
+demo = ["*.md", "*.csv", "*.json", "investment/*"]
+evaluation = ["cases.json", "structured_cases.json"]
+
+[project.scripts]
+docuguia = "app.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

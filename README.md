@@ -9,17 +9,19 @@
 
 ![Local document search with labeled table evidence](docs/preview.jpg)
 
-A local document assistant built with **Python, FastAPI, SQLite FTS5/BM25 and Gemini**. Organize manuals, reports, study notes, procedures and tabular records by your own categories. Search without an API, or generate short answers with source identifiers and quotations checked against the retrieved text. The interface is in Spanish.
+A local document assistant built with **Python, FastAPI, SQLite FTS5/BM25 and Gemini**. Organize manuals, reports, procurement files and tabular records by project and category. Answer explicit table questions without an API, or generate short Gemini answers with checked source identifiers, literal quotations and figures. The interface is in Spanish.
 
 ## Features
 
-- Custom categories, document families, versions and draft/current/historical states.
+- Project/document filters, custom categories, document types, families, versions and draft/current/historical states.
 - Local retrieval without an API; optional Gemini generation with permission per document.
 - Direct answer first, expandable evidence, section/location references and PDF page links.
 - Table rows retain their column labels, including merged Word headers and cells.
 - Local Word-to-PDF references with LibreOffice; ambiguous pages stay unverified.
 - Local key storage, request budget, response cache and no automatic paid-model fallback.
 - Fictional examples across operations, inventory and infrastructure; offline tests and CI.
+- Explicit quantities, durations and amounts extracted locally from labeled rows; conflicting versions shown separately.
+- Inspect extracted text/tables, export a query with its evidence, and measure retrieval/provider timing without storing question text in traces.
 
 <details>
 <summary>View the document library</summary>
@@ -64,7 +66,7 @@ Linux/macOS:
 .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8765 --no-access-log
 ```
 
-Alternatively run `./start.ps1` in PowerShell or `sh start.sh` on Linux/macOS. Keep the repository checkout: demo assets are loaded from `demo/`. The lock files record the validated Python environment; `pyproject.toml` declares the direct dependencies.
+Alternatively run `./start.ps1` in PowerShell or `sh start.sh` on Linux/macOS. The installable wheel includes examples, evaluation cases and UI assets. `DOCUGUIA_HOME` selects the local configuration/storage directory; a checkout defaults to its root, an installed wheel to `~/.docuguia`. Lock files describe the previous validated dependency environment; `pyproject.toml` declares direct dependencies.
 
 Open [DocuguIA](http://127.0.0.1:8765), click **Cargar ejemplo**, then ask:
 
@@ -73,6 +75,8 @@ Open [DocuguIA](http://127.0.0.1:8765), click **Cargar ejemplo**, then ask:
 - “¿Qué pruebas de aceptación se exigen para la red inalámbrica?” — compare document versions.
 
 The six demo documents are completely fictional. No work documents or private data are included.
+
+In **Documentos**, click **Expediente de inversión ficticio** to load nine additional documents. The app selects project **Aurora**, current versions and local mode. Ask “¿Cuántos equipos se pide para Amazonía?”: the fictional explicit total is **23**, cited to **page 2, section 2**, with expandable table cells. Ask about switches with **Actuales y borradores** to see the example's conflicting values. These invented figures are unrelated to the user's real procurement documents.
 
 ## Optional Gemini setup
 
@@ -91,7 +95,7 @@ LibreOffice is optional and runs locally to generate Word reference PDFs. Page n
 flowchart LR
     D[Supported documents] --> E[Local extraction: sections and tables]
     E --> S[(SQLite FTS5 / BM25)]
-    Q[Question + category + version] --> S
+    Q[Question + project/document/category/version] --> S
     S --> L[Local source fragments]
     S --> P[Permitted fragments only]
     P --> G[Gemini structured JSON]
@@ -99,7 +103,7 @@ flowchart LR
     V --> A[Direct answer + evidence + source links]
 ```
 
-Prose chunks are bounded to 1,500 characters with a 180-character overlap for long units. Retrieval is lexical: synonyms and broad questions can be missed. There are no embeddings, reranker, OCR or autonomous tools. A selected category includes shared `general` documents. See [architecture and tradeoffs](docs/ARCHITECTURE.md).
+Prose chunks are bounded to 1,500 characters with a 180-character overlap for long units. Up to 200 FTS candidates are rescored using body term coverage, small synonym expansion and location diversity; up to six are returned. Retrieval remains lexical and can miss paraphrases. There are no embeddings, neural reranker, OCR or autonomous tools. Local extraction does not sum partial rows. A selected category includes shared `general` documents **within the selected project**. See [architecture and tradeoffs](docs/ARCHITECTURE.md).
 
 ## Validation
 
@@ -107,17 +111,19 @@ Prose chunks are bounded to 1,500 characters with a 180-character overlap for lo
 python -m pip install -e ".[dev]"
 python -m pytest -q
 python -m evaluation.run
+python -m app.cli evaluate --output evaluation/results-v03.json
+python -m app.cli doctor
 ```
 
-Use the activated environment or its Python executable. **61 automated tests pass** locally and in [Windows/Ubuntu CI](https://github.com/Andres-Vallejo/DocuguIA/actions/runs/45724743839), using synthetic documents and mocked providers, never a real key. Evaluation reports **10 synthetic retrieval checks** and **3 pending live-generation cases** separately. These development checks are not an independent benchmark or a measure of general answer accuracy.
+Use the activated environment or its Python executable. **82 automated tests pass locally on Windows** using synthetic documents and mocked providers. The expanded development evaluation passes **40/40 cases**, including **32/32 explicit table answers** and **34/34 literal citation/location checks**, with zero API calls. The original evaluation remains 10 checks plus 3 pending live-generation cases. These development cases were used during implementation; they are **not held out** and do not measure general RAG or Gemini accuracy. The linked [Windows/Ubuntu CI run](https://github.com/Andres-Vallejo/DocuguIA/actions/runs/45724743839) validates the older 0.2 release; 0.3 CI is configured but not yet run remotely.
 
-Quotation validation confirms source identity and an exact substring. **It does not prove that the quote supports the generated claim.** Review quantities, scope and conflicts in the original. See [evaluation plan](docs/EVALUACION.md) and [observed validation](docs/VALIDACION.md).
+Quotation validation confirms source identity, an exact substring and that claim numerals appear literally in the quote, including separators and signs. **It does not prove that the quote supports the generated claim.** A real figure can still be attributed to the wrong scope or unit. Review quantities, scope and conflicts in the original. See [evaluation plan](docs/EVALUACION.md) and [observed validation](docs/VALIDACION.md).
 
 ## Project structure
 
 ```text
 app/          FastAPI, extraction, retrieval, generation and static UI
-demo/         Fictional documents for safe demonstrations
+demo/         Fictional documents, including investment/ fixtures
 tests/        Offline regression tests
 evaluation/   Isolated retrieval cases and recorded results
 docs/         Architecture, API, Spanish guide and validation
@@ -133,7 +139,7 @@ Local state is in ignored `data/`: SQLite, originals, reference PDFs and answer 
 
 </details>
 
-A `Dockerfile` is included; build with `docker build -t docuguia .` and bind locally with `docker run --rm -p 127.0.0.1:8765:8765 -v docuguia-data:/app/data docuguia`. It omits LibreOffice, so Word keeps paragraph/table references. **Docker has not been executed in the author's environment.**
+Run `docker compose up --build` or build with `docker build -t docuguia .` and bind locally with `docker run --rm -p 127.0.0.1:8765:8765 -v docuguia-data:/home/appuser/.docuguia docuguia`. The volume persists the local database and UI-saved key. The image omits LibreOffice, so Word keeps paragraph/table references. **Docker is not installed in the author's current environment; the container has not been executed locally.** A CI container check is configured separately.
 
 ## Next improvements
 

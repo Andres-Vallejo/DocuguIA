@@ -1,0 +1,110 @@
+[
+  {
+    "file": "cantidades_actual.pdf",
+    "title": "Cantidades por sede",
+    "family": "cantidades",
+    "version": "2",
+    "document_date": "2026-01-01",
+    "block": "Conectividad",
+    "status": "current",
+    "allow_cloud": false,
+    "project": "Aurora · ficticio",
+    "document_type": "Pliego"
+  },
+  {
+    "file": "plazos.docx",
+    "title": "Plazos por componente",
+    "family": "plazos",
+    "version": "2",
+    "document_date": "2026-01-01",
+    "block": "general",
+    "status": "current",
+    "allow_cloud": false,
+    "project": "Aurora · ficticio",
+    "document_type": "Anexo"
+  },
+  {
+    "file": "presupuesto.csv",
+    "title": "Presupuesto Aurora",
+    "family": "presupuesto",
+    "version": "2",
+    "document_date": "2026-01-01",
+    "block": "Presupuesto",
+    "status": "current",
+    "allow_cloud": false,
+    "project": "Aurora · ficticio",
+    "document_type": "Presupuesto"
+  },
+  {
+    "file": "cantidades_historico.csv",
+    "title": "Cantidades anteriores",
+    "family": "cantidades",
+    "version": "1",
+    "document_date": "2026-01-01",
+    "block": "Conectividad",
+    "status": "historical",
+    "allow_cloud": false,
+    "project": "Aurora · ficticio",
+    "document_type": "Pliego"
+  },
+  {
+    "file": "cantidades_borrador.csv",
+    "title": "Propuesta de cantidades",
+    "family": "cantidades",
+    "version": "2",
+    "document_date": "2026-01-01",
+    "block": "Conectividad",
+    "status": "draft",
+    "allow_cloud": false,
+    "project": "Aurora · ficticio",
+    "document_type": "Pliego"
+  },
+  {
+    "file": "inventario_otro.csv",
+    "title": "Otro proyecto",
+    "family": "cantidades",
+    "version": "2",
+    "document_date": "2026-01-01",
+    "block": "Conectividad",
+    "status": "current",
+    "allow_cloud": false,
+    "project": "Boreal · ficticio",
+    "document_type": "Inventario"
+  },
+  {
+    "file": "salud.csv",
+    "title": "Insumos de salud",
+    "family": "insumos",
+    "version": "2",
+    "document_date": "2026-01-01",
+    "block": "Salud",
+    "status": "current",
+    "allow_cloud": false,
+    "project": "Salud · ficticio",
+    "document_type": "Inventario"
+  },
+  {
+    "file": "privado.csv",
+    "title": "Ejemplo sin permiso de nube",
+    "family": "privado",
+    "version": "2",
+    "document_date": "2026-01-01",
+    "block": "general",
+    "status": "current",
+    "allow_cloud": false,
+    "project": "Aurora · ficticio",
+    "document_type": "Anexo"
+  },
+  {
+    "file": "operacion.md",
+    "title": "Operación de Aurora",
+    "family": "operacion",
+    "version": "2",
+    "document_date": "2026-01-01",
+    "block": "Operación",
+    "status": "current",
+    "allow_cloud": false,
+    "project": "Aurora · ficticio",
+    "document_type": "Manual"
+  }
+]

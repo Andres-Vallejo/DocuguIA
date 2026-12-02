@@ -61,3 +61,16 @@ Mantén los documentos de trabajo, sus preguntas y sus respuestas fuera del repo
 ## Cómo explicarlo en una entrevista
 
 Explica el problema concreto, qué datos usaste, por qué elegiste recuperación local, cómo separaste versiones, qué sale de tu computador y qué garantiza exactamente el validador. Enseña un fallo y cómo lo mediste. Describe con honestidad tu contribución y el uso de Codex; practica modificar y depurar el código por tu cuenta.
+
+## Recorrido de la mejora 0.3
+
+Para explicar este proyecto en una entrevista, sigue una consulta completa: documento → extracción → fila con encabezados → filtros SQL → búsqueda → respuesta o abstención → cita. La prueba concreta está en `tests/test_structured_qa.py` y el informe se reproduce con `python -m app.cli evaluate`.
+
+1. Ejecuta el ejemplo Aurora y compara «cuántos switches» con «cuántos equipos». Explica por qué la segunda pregunta necesita un total explícito.
+2. Revisa `app/retrieval.py`: mide el efecto de reducir el peso del título y ordenar por cobertura del cuerpo. La prueba con 240 fragmentos de título repetido detecta la regresión.
+3. Revisa `app/tableqa.py`: identifica los calificadores de entidad y observa por qué un total nacional no responde una pregunta regional.
+4. Revisa `app/qa.py`: sigue el presupuesto de llamadas, el transporte asíncrono, la caché y el rechazo de cifras que no aparecen en la cita. Explica qué errores semánticos todavía pueden pasar.
+5. Consulta `traces` con SQL local y compara latencia/caché sin publicar esa base. Las columnas no incluyen pregunta, fragmentos ni clave, pero el hash no es anonimización.
+6. Pide a otra persona 20 paráfrasis nuevas con respuestas esperadas, resérvalas sin ajustar el sistema con ellas y registra los errores. Solo después compara BM25 con embeddings locales usando el mismo corpus y filtros.
+
+PostgreSQL, embeddings, OCR y despliegue multiusuario quedan como ampliaciones posteriores, con pruebas propias; esta versión no los presenta como implementados. Para tu portafolio, demuestra primero la evaluación reproducible y cuenta las limitaciones con ejemplos.

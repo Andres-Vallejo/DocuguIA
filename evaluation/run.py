@@ -38,7 +38,11 @@ def main():
               "total": sum(r["passed"] is not None for r in rows),
               "pending_live": sum(r["passed"] is None for r in rows), "cases": rows,
               "limitations": "Development examples, not a held-out benchmark; does not measure Gemini answer correctness or semantic citation support."}
-    path = ROOT / "evaluation/baseline.json"
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=Path.cwd() / 'evaluation/baseline.json')
+    path = parser.parse_args().output
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"passed": report["passed"], "total": report["total"], "pending_live": report["pending_live"], "api_calls": 0}))
     if report["passed"] != report["total"]:

@@ -1,0 +1,12 @@
+services:
+  docuguia:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - docuguia-data:/home/appuser/.docuguia
+    environment:
+      DOCUGUIA_HOME: /home/appuser/.docuguia
+    restart: unless-stopped
+volumes:
+  docuguia-data:

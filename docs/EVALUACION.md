@@ -1,6 +1,23 @@
 # Evaluación: recuperación, citas y respuestas
 
-## Comprobaciones actuales
+## Versión 0.3: preguntas con valores y ámbitos esperados
+
+Ejecuta `python -m app.cli evaluate --output evaluation/results-v03.json`. No se lee la biblioteca privada ni se llama a Gemini. El corpus temporal contiene nueve documentos inventados en PDF, DOCX, CSV y Markdown: cantidades por sede, plazos, presupuesto, versiones históricas/borrador, otro proyecto y un inventario de salud. El script de regeneración es `scripts/build_evaluation_corpus.py` y requiere herramientas opcionales de desarrollo (`reportlab`, `python-docx`); las pruebas normales usan los archivos incluidos.
+
+`evaluation/structured_cases.json` define 40 preguntas y sus valores/ámbitos antes de ejecutarlas. Durante el desarrollo se usaron para corregir el extractor, por lo que **no son un conjunto independiente**. Resultado local del 2 de diciembre de 2026: 40/40 comprobaciones, 32/32 respuestas explícitas de tablas y 34/34 comprobaciones de citas/ubicaciones. Hay 35 preguntas con evidencia identificada: recall@6 y MRR@6 son 1.0 en este pequeño conjunto de desarrollo.
+
+| Medida | Qué comprueba y qué no |
+|---|---|
+| Recall@6 | Aparición del archivo y fila esperados; no basta con el título del documento. |
+| MRR@6 | Posición de la primera evidencia correcta. No equivale a corrección de la respuesta. |
+| Valor y ámbito | La afirmación incluye el valor esperado y cita la fila de la entidad solicitada. No mide interpretación libre. |
+| Cita y ubicación | Subcadena literal, ID real, números presentes y página/sección esperadas cuando se conocen. No demuestra implicación semántica. |
+| Abstención | Preguntas sin dato regional, sin coincidencias y sumas de filas parciales no generan afirmaciones locales. |
+| Versiones | Se separan actuales, históricas y borradores; los valores incompatibles de una misma entidad producen conflicto. |
+
+El informe registra latencias reales de la máquina que lo ejecuta; no son un benchmark de carga. Los porcentajes no se deben presentar como «100 % de precisión de DocuguIA». La generación real con Gemini **no se evaluó de nuevo en 0.3**. Las pruebas del transporte usan respuestas simuladas, incluidos errores de cuota y respuestas malformadas.
+
+## Comprobaciones anteriores (0.2)
 
 `tests/test_app.py` verifica el comportamiento del software con fuentes ficticias y respuestas simuladas. `evaluation/cases.json` contiene diez comprobaciones de desarrollo: ocho preguntas con evidencia esperada, una sin coincidencias léxicas y una con exclusión de categoría. También reserva tres preguntas sin respuesta documental para una evaluación posterior con Gemini real; quedan pendientes, sin contarlas como aprobadas. No se deben presentar las comprobaciones locales como rendimiento general de RAG ni como evaluación de Gemini.
 

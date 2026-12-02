@@ -8,7 +8,17 @@ Consulta manuales, informes, apuntes, procedimientos y registros tabulares con f
 2. Desde PowerShell ejecuta `./start.ps1`. En Linux/macOS ejecuta `sh start.sh`. Los comandos manuales están en el [README](../README.md).
 3. Abre [la aplicación](http://127.0.0.1:8765) y pulsa **Cargar ejemplo**. Incluye seis documentos ficticios sobre operaciones, inventario e infraestructura.
 4. Pregunta «¿Cuántos microscopios tiene el laboratorio?» o «¿Cuánto tiempo se conservan las copias de seguridad de Atlas?».
-5. En **Búsqueda local** se muestran fragmentos sin usar IA ni enviar datos. Revisa la fila, los encabezados y la ubicación de cada coincidencia.
+5. En **Búsqueda local**, las cantidades, plazos y valores explícitos de filas etiquetadas pueden responderse directamente. Las demás preguntas muestran fragmentos para revisión, sin enviar datos.
+
+## Trabajar con un expediente de inversión
+
+En **Documentos**, pulsa **Expediente de inversión ficticio** para practicar. Se selecciona Aurora, documentos actuales y modo local. Pregunta «¿Cuántos equipos se pide para Amazonía?»: el ejemplo inventado responde 23, con la página 2 y la sección 2. Despliega **Ver encabezados y celdas de la tabla** para comprobar la relación sede/equipo/cantidad.
+
+Organiza tus propios archivos con un **expediente/proyecto**, un **tipo documental** (estudios previos, pliego, anexo, presupuesto, manual), una categoría y una familia para sus versiones. Después usa **Expediente o proyecto** y **Buscar dentro de** para evitar mezclar procesos. Los campos se pueden ajustar en cada tarjeta con **Guardar organización**.
+
+**Revisar qué se extrajo del documento** permite comprobar texto, tablas y ubicaciones antes de consultar; **Cargar más fragmentos** continúa la revisión. **Guardar consulta con sus fuentes** descarga un JSON local con pregunta, filtros, respuesta y fragmentos. Ese archivo contiene el contenido consultado: guárdalo como parte de tu documentación privada.
+
+Los totales regionales deben figurar explícitamente. Si solo hay varias filas de ítems, el modo local muestra evidencia y no suma una selección incompleta. Si la misma fila tiene cantidades distintas entre versiones, muestra conflicto; no decide cuál versión está aprobada. Los procedimientos o interpretaciones amplias requieren Gemini o lectura de las fuentes. No se puede garantizar una respuesta para cualquier pregunta o archivo.
 
 ## Cargar documentos propios
 
@@ -34,7 +44,7 @@ Las tablas mantienen los encabezados junto a los valores de cada fila. Las tabla
 
 ## Archivos y privacidad
 
-La clave está en `.env`. Los originales, PDF de referencia, base de datos y caché están en `data/`. Ambas ubicaciones quedan fuera de Git. El repositorio incluye únicamente código, documentación y ejemplos ficticios. Las búsquedas locales no usan Gemini.
+La clave está en `.env`. Los originales, PDF de referencia, base de datos y caché están en `data/`. Ambas ubicaciones quedan fuera de Git. En una instalación wheel, el directorio por defecto es `~/.docuguia`; `DOCUGUIA_HOME` permite elegir otro. El repositorio incluye únicamente código, documentación y ejemplos ficticios. Las búsquedas locales no usan Gemini. Las trazas guardan tiempos y el hash de la pregunta, no su texto, aunque ese hash no convierte la base en anónima.
 
 Eliminar un documento borra sus archivos guardados y fragmentos actuales y vacía la caché; no elimina copias de seguridad separadas ni información ya enviada a Google. Ejecuta el prototipo en `127.0.0.1`; no dispone de autenticación multiusuario.
 

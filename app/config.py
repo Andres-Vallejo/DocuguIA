@@ -5,6 +5,9 @@ from pathlib import Path
 from dotenv import dotenv_values
 
 ROOT = Path(__file__).resolve().parent.parent
+APP_DIR = Path(__file__).resolve().parent
+DEMO_DIR = ROOT / 'demo'
+DEFAULT_HOME = Path(os.environ.get('DOCUGUIA_HOME') or (str(ROOT) if (ROOT / 'pyproject.toml').is_file() else str(Path.home() / '.docuguia')))
 # Reviewed against Google's pricing on 2026-11-25. No paid-model fallback.
 FREE_MODELS = {"gemini-3.5-flash-lite", "gemini-2.5-flash-lite"}
 MAX_KEY_LENGTH = 4096
@@ -12,7 +15,7 @@ MAX_KEY_LENGTH = 4096
 
 @dataclass(frozen=True)
 class Settings:
-    root: Path = ROOT
+    root: Path = DEFAULT_HOME
 
     @property
     def data_dir(self):

@@ -1,0 +1,491 @@
+[
+  {
+    "id": "A01",
+    "question": "¿Cuántos switches se pide para Amazonía?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "9",
+    "evidence": [
+      "Amazonía",
+      "Switches"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A02",
+    "question": "¿Cuántos puntos de acceso se pide para Amazonía?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "14",
+    "evidence": [
+      "Amazonía",
+      "Puntos de acceso"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A03",
+    "question": "¿Cuántos equipos se pide para Amazonía?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "23",
+    "evidence": [
+      "Amazonía",
+      "Total equipos"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A04",
+    "question": "¿Cuántos switches se pide para Orinoquía?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "7",
+    "evidence": [
+      "Orinoquía",
+      "Switches"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A05",
+    "question": "¿Cuántos puntos de acceso se pide para Orinoquía?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "11",
+    "evidence": [
+      "Orinoquía",
+      "Puntos de acceso"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A06",
+    "question": "¿Cuántos equipos se pide para Orinoquía?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "18",
+    "evidence": [
+      "Orinoquía",
+      "Total equipos"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A07",
+    "question": "¿Cuántos switches se pide para Caribe?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "12",
+    "evidence": [
+      "Caribe",
+      "Switches"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A08",
+    "question": "¿Cuántos puntos de acceso se pide para Caribe?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "18",
+    "evidence": [
+      "Caribe",
+      "Puntos de acceso"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A09",
+    "question": "¿Cuántos equipos se pide para Caribe?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "30",
+    "evidence": [
+      "Caribe",
+      "Total equipos"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A10",
+    "question": "¿Cuántos switches se pide para Pacífico?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "8",
+    "evidence": [
+      "Pacífico",
+      "Switches"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A11",
+    "question": "¿Cuántos puntos de acceso se pide para Pacífico?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "13",
+    "evidence": [
+      "Pacífico",
+      "Puntos de acceso"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A12",
+    "question": "¿Cuántos equipos se pide para Pacífico?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "21",
+    "evidence": [
+      "Pacífico",
+      "Total equipos"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A13",
+    "question": "¿Cuántos switches se pide para Andina?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "16",
+    "evidence": [
+      "Andina",
+      "Switches"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A14",
+    "question": "¿Cuántos puntos de acceso se pide para Andina?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "24",
+    "evidence": [
+      "Andina",
+      "Puntos de acceso"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A15",
+    "question": "¿Cuántos equipos se pide para Andina?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "40",
+    "evidence": [
+      "Andina",
+      "Total equipos"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A16",
+    "question": "¿Cuántos switches se pide para Insular?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "4",
+    "evidence": [
+      "Insular",
+      "Switches"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A17",
+    "question": "¿Cuántos puntos de acceso se pide para Insular?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "6",
+    "evidence": [
+      "Insular",
+      "Puntos de acceso"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A18",
+    "question": "¿Cuántos equipos se pide para Insular?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "cantidades_actual.pdf",
+    "expected_value": "10",
+    "evidence": [
+      "Insular",
+      "Total equipos"
+    ],
+    "page": 2
+  },
+  {
+    "id": "A19",
+    "question": "¿Cuál es el plazo de Conectividad?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "plazos.docx",
+    "expected_value": "45 días",
+    "evidence": [
+      "Conectividad"
+    ],
+    "section": "3. Plazos"
+  },
+  {
+    "id": "A20",
+    "question": "¿Cuál es el plazo de Seguridad?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "plazos.docx",
+    "expected_value": "60 días",
+    "evidence": [
+      "Seguridad"
+    ],
+    "section": "3. Plazos"
+  },
+  {
+    "id": "A21",
+    "question": "¿Cuál es el plazo de Almacenamiento?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "plazos.docx",
+    "expected_value": "75 días",
+    "evidence": [
+      "Almacenamiento"
+    ],
+    "section": "3. Plazos"
+  },
+  {
+    "id": "A22",
+    "question": "¿Cuál es el plazo de Capacitación?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "plazos.docx",
+    "expected_value": "20 días",
+    "evidence": [
+      "Capacitación"
+    ],
+    "section": "3. Plazos"
+  },
+  {
+    "id": "A23",
+    "question": "¿Cuál es el plazo de Monitoreo?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "plazos.docx",
+    "expected_value": "30 días",
+    "evidence": [
+      "Monitoreo"
+    ],
+    "section": "3. Plazos"
+  },
+  {
+    "id": "A24",
+    "question": "¿Cuál es el valor de Conectividad?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "presupuesto.csv",
+    "expected_value": "25000000",
+    "evidence": [
+      "Conectividad"
+    ]
+  },
+  {
+    "id": "A25",
+    "question": "¿Cuál es el valor de Seguridad?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "presupuesto.csv",
+    "expected_value": "18000000",
+    "evidence": [
+      "Seguridad"
+    ]
+  },
+  {
+    "id": "A26",
+    "question": "¿Cuál es el valor de Almacenamiento?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "presupuesto.csv",
+    "expected_value": "32000000",
+    "evidence": [
+      "Almacenamiento"
+    ]
+  },
+  {
+    "id": "A27",
+    "question": "¿Cuál es el valor de Capacitación?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "presupuesto.csv",
+    "expected_value": "5000000",
+    "evidence": [
+      "Capacitación"
+    ]
+  },
+  {
+    "id": "A28",
+    "question": "¿Cuál es el valor de Total Aurora?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "presupuesto.csv",
+    "expected_value": "80000000",
+    "evidence": [
+      "Total Aurora"
+    ]
+  },
+  {
+    "id": "A29",
+    "question": "¿Cuántas existencias tiene Urgencias?",
+    "project": "Salud · ficticio",
+    "status": "current",
+    "expected_file": "salud.csv",
+    "expected_value": "28",
+    "evidence": [
+      "Urgencias"
+    ]
+  },
+  {
+    "id": "A30",
+    "question": "¿Cuántas existencias tiene Pediatría?",
+    "project": "Salud · ficticio",
+    "status": "current",
+    "expected_file": "salud.csv",
+    "expected_value": "16",
+    "evidence": [
+      "Pediatría"
+    ]
+  },
+  {
+    "id": "A31",
+    "question": "¿Cuántos switches hay en Amazonía?",
+    "project": "Boreal · ficticio",
+    "status": "current",
+    "expected_file": "inventario_otro.csv",
+    "expected_value": "99",
+    "evidence": [
+      "Amazonía"
+    ]
+  },
+  {
+    "id": "A32",
+    "question": "¿Cuántos switches hay en Amazonía?",
+    "project": "Aurora · ficticio",
+    "status": "historical",
+    "expected_file": "cantidades_historico.csv",
+    "expected_value": "6",
+    "evidence": [
+      "Amazonía"
+    ]
+  },
+  {
+    "id": "A33",
+    "question": "¿Cuántos switches hay en Amazonía?",
+    "project": "Aurora · ficticio",
+    "status": "active",
+    "expected_file": null,
+    "expected_value": null,
+    "expected_status": "conflict",
+    "claim_values": [
+      "9",
+      "12"
+    ]
+  },
+  {
+    "id": "A34",
+    "question": "¿Cuántos switches hay en Amazonía?",
+    "project": "Aurora · ficticio",
+    "status": "all",
+    "expected_file": null,
+    "expected_value": null,
+    "expected_status": "conflict",
+    "claim_values": [
+      "9",
+      "6",
+      "12"
+    ]
+  },
+  {
+    "id": "A35",
+    "question": "¿Cuántas impresoras tiene Amazonía?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "operacion.md",
+    "expected_value": null,
+    "expected_status": "matches",
+    "no_claims": true,
+    "evidence": [
+      "40"
+    ]
+  },
+  {
+    "id": "A36",
+    "question": "Suma los switches de todas las sedes",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": null,
+    "expected_value": null,
+    "expected_status": "matches",
+    "no_claims": true
+  },
+  {
+    "id": "A37",
+    "question": "¿Cuántos equipos tiene Antártida?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": null,
+    "expected_value": null,
+    "expected_status": "matches",
+    "no_claims": true
+  },
+  {
+    "id": "A38",
+    "question": "XZQJ998877",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": null,
+    "expected_value": null,
+    "expected_status": "insufficient",
+    "no_claims": true
+  },
+  {
+    "id": "A39",
+    "question": "¿Qué pruebas de aceptación tiene conectividad?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "operacion.md",
+    "expected_value": null,
+    "expected_status": "matches",
+    "no_claims": true,
+    "evidence": [
+      "cobertura"
+    ]
+  },
+  {
+    "id": "A40",
+    "question": "¿Cuánto tiempo se conservan los respaldos de Aurora?",
+    "project": "Aurora · ficticio",
+    "status": "current",
+    "expected_file": "operacion.md",
+    "expected_value": null,
+    "expected_status": "matches",
+    "no_claims": true,
+    "evidence": [
+      "21 días"
+    ]
+  }
+]

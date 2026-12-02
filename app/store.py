@@ -2,29 +2,18 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 import json
-import re
 import sqlite3
 import time
-import unicodedata
 from uuid import uuid4
 
-STOP = set("a al algo ante como con cual cuales cuando de del desde donde el ella en entre es esa ese esta este esto fue ha hay la las le lo los me mi para por que qué quien se si sin sobre su sus te tiene un una uno unos unas y o u documento documentos favor segun según dice decir necesito saber dime muestra mostrar".split())
-
-
-def normalize(text):
-    return "".join(c for c in unicodedata.normalize("NFKD", text.lower()) if not unicodedata.combining(c))
-
-
-def query_terms(text):
-    return list(dict.fromkeys(t for t in re.findall(r"[a-z0-9]+", normalize(text))
-                             if t not in STOP and len(t) > 1))[:24]
-
+from .retrieval import expanded_terms, normalize, query_terms, rank_candidates, table_fields
 
 def now():
     return datetime.now(timezone.utc).isoformat()
 
 
 class Store:
+    backend = 'sqlite'
     def __init__(self, path):
         self.path = path
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -40,12 +29,19 @@ class Store:
             CREATE VIRTUAL TABLE IF NOT EXISTS search USING fts5(title, body, tokenize='unicode61 remove_diacritics 2');
             CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, value TEXT);
             CREATE TABLE IF NOT EXISTS calls (id INTEGER PRIMARY KEY, timestamp REAL, day TEXT);
+            CREATE TABLE IF NOT EXISTS traces (
+              id TEXT PRIMARY KEY, created_at TEXT, query_hash TEXT, mode TEXT, status TEXT,
+              source_count INTEGER, elapsed_ms INTEGER, provider_ms INTEGER, cached INTEGER);
             """)
             columns = {row['name'] for row in db.execute('PRAGMA table_info(chunks)')}
             for name, definition in [('section', "TEXT NOT NULL DEFAULT ''"), ('page', 'INTEGER'),
                                      ('page_end', 'INTEGER'), ('kind', "TEXT NOT NULL DEFAULT 'text'")]:
                 if name not in columns:
                     db.execute(f'ALTER TABLE chunks ADD COLUMN {name} {definition}')
+            columns = {row['name'] for row in db.execute('PRAGMA table_info(documents)')}
+            for name in ('project', 'document_type'):
+                if name not in columns:
+                    db.execute(f"ALTER TABLE documents ADD COLUMN {name} TEXT NOT NULL DEFAULT ''")
 
     @contextmanager
     def connect(self):
@@ -64,8 +60,8 @@ class Store:
     def add(self, filename, content, meta, chunks, warnings):
         sha = hashlib.sha256(content).hexdigest()
         with self.connect() as db:
-            duplicate = db.execute("SELECT id FROM documents WHERE sha=? AND block=? AND version=?",
-                                   (sha, meta["block"], meta["version"])).fetchone()
+            duplicate = db.execute("SELECT id FROM documents WHERE sha=? AND block=? AND version=? AND project=?",
+                                   (sha, meta["block"], meta["version"], meta.get('project', ''))).fetchone()
             if duplicate:
                 # Refresh extraction after parser improvements, preserving the user's metadata.
                 old = [(r['location'], r['text'], r['section'], r['page'], r['page_end'], r['kind']) for r in db.execute(
@@ -83,10 +79,10 @@ class Store:
                 db.execute('UPDATE documents SET warnings=? WHERE id=?', (json.dumps(warnings, ensure_ascii=False), duplicate['id']))
                 return duplicate["id"], False
             docid = uuid4().hex
-            db.execute("INSERT INTO documents VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
+            db.execute("INSERT INTO documents(id,filename,title,family,version,document_date,block,status,allow_cloud,sha,warnings,created_at,project,document_type) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
                 docid, filename, meta["title"], meta["family"], meta["version"],
                 meta["document_date"], meta["block"], meta["status"], int(meta["allow_cloud"]),
-                sha, json.dumps(warnings, ensure_ascii=False), now()))
+                sha, json.dumps(warnings, ensure_ascii=False), now(), meta.get('project', ''), meta.get('document_type', '')))
             for chunk in chunks:
                 cur = db.execute("INSERT INTO chunks(document_id,location,text,section,page,page_end,kind) VALUES (?,?,?,?,?,?,?)",
                                  (docid, chunk['location'], chunk['text'], chunk.get('section', ''), chunk.get('page'), chunk.get('page_end'), chunk.get('kind', 'text')))
@@ -97,7 +93,9 @@ class Store:
 
     def documents(self):
         with self.connect() as db:
-            rows = db.execute("""SELECT d.*,count(c.id) chunk_count FROM documents d
+            rows = db.execute("""SELECT d.*,count(c.id) chunk_count,
+                sum(CASE WHEN c.kind='table' THEN 1 ELSE 0 END) table_count,
+                sum(CASE WHEN c.page IS NOT NULL THEN 1 ELSE 0 END) located_count FROM documents d
                 LEFT JOIN chunks c ON d.id=c.document_id GROUP BY d.id ORDER BY d.created_at DESC""").fetchall()
             result = []
             for row in rows:
@@ -114,18 +112,20 @@ class Store:
             db.execute("DELETE FROM cache")
             return bool(changed)
 
-    def update(self, docid, status, allow_cloud):
+    def update(self, docid, status, allow_cloud, *, project=None, document_type=None):
+        values = {'status': status, 'allow_cloud': int(allow_cloud)}
+        values.update({k: v for k, v in {'project': project, 'document_type': document_type}.items() if v is not None})
         with self.connect() as db:
-            changed = db.execute("UPDATE documents SET status=?,allow_cloud=? WHERE id=?",
-                                 (status, int(allow_cloud), docid)).rowcount
+            changed = db.execute('UPDATE documents SET ' + ','.join(k + '=?' for k in values) + ' WHERE id=?',
+                                 (*values.values(), docid)).rowcount
             db.execute("DELETE FROM cache")
             return bool(changed)
 
-    def retrieve(self, question, block="all", status="active", cloud=False, limit=6):
-        terms = query_terms(question)
+    def retrieve(self, question, block="all", status="active", cloud=False, limit=6, *, project='', document_ids=None):
+        terms = expanded_terms(question)
         if not terms:
             return []
-        match = " OR ".join('"' + term + '"' for term in terms)
+        match = " OR ".join('"' + term + '"' + ('*' if len(term) >= 4 else '') for term in terms)
         where, params = ["search MATCH ?"], [match]
         if block != "all":
             where.append("d.block IN (?, 'general')")
@@ -137,22 +137,57 @@ class Store:
             params.append(status)
         if cloud:
             where.append("d.allow_cloud=1")
+        if project:
+            where.append('d.project=?')
+            params.append(project)
+        if document_ids:
+            where.append('d.id IN (' + ','.join('?' for _ in document_ids) + ')')
+            params.extend(document_ids)
         sql = """SELECT c.id chunk_id,c.text,c.location,c.section,c.page,c.page_end,c.kind,d.id document_id,d.title,d.filename,
-                 d.block,d.version,d.document_date,d.status,d.family,d.allow_cloud,
-                 bm25(search,2.0,1.0) rank FROM search
+                 d.block,d.version,d.document_date,d.status,d.family,d.allow_cloud,d.project,d.document_type,
+                 bm25(search,0.15,1.0) rank FROM search
                  JOIN chunks c ON c.id=search.rowid JOIN documents d ON d.id=c.document_id
                  WHERE """ + " AND ".join(where) + " ORDER BY rank,c.id LIMIT ?"
         with self.connect() as db:
-            rows = db.execute(sql, [*params, limit]).fetchall()
+            rows = self._candidates(db, sql, params, 200)
+            rows = rank_candidates(question, rows, limit)
             result = []
             for i, row in enumerate(rows, 1):
                 item = dict(row)
                 item["source_id"] = f"S{i}"
+                item['fields'] = table_fields(item['text']) if item['kind'] == 'table' else []
                 preview = self.path.parent / 'previews' / (item['document_id'] + '.pdf')
                 item['preview_url'] = f"/api/documents/{item['document_id']}/preview" if preview.is_file() else None
                 item['page_origin'] = 'generated_pdf' if item['page'] and item['filename'].lower().endswith('.docx') else 'original_pdf' if item['page'] else None
                 result.append(item)
             return result
+
+    def _candidates(self, db, sql, params, limit):
+        return db.execute(sql, [*params, limit]).fetchall()
+
+    def document(self, docid):
+        return next((d for d in self.documents() if d['id'] == docid), None)
+
+    def chunks(self, docid, limit=100, offset=0):
+        with self.connect() as db:
+            rows = db.execute('SELECT * FROM chunks WHERE document_id=? ORDER BY id LIMIT ? OFFSET ?',
+                              (docid, limit, offset)).fetchall()
+            return [dict(row) for row in rows]
+
+    def trace(self, record):
+        with self.connect() as db:
+            db.execute('INSERT INTO traces VALUES (?,?,?,?,?,?,?,?,?)', (
+                record['request_id'], now(), record['query_hash'], record['mode'], record['status'],
+                len(record['sources']), record['elapsed_ms'], record.get('provider_ms', 0), int(record['cached'])))
+
+    def diagnostics(self):
+        with self.connect() as db:
+            return {'backend': self.backend,
+                    'documents': db.execute('SELECT count(*) FROM documents').fetchone()[0],
+                    'chunks': db.execute('SELECT count(*) FROM chunks').fetchone()[0],
+                    'table_chunks': db.execute("SELECT count(*) FROM chunks WHERE kind='table'").fetchone()[0],
+                    'located_chunks': db.execute('SELECT count(*) FROM chunks WHERE page IS NOT NULL').fetchone()[0],
+                    'requests': db.execute('SELECT count(*) FROM traces').fetchone()[0]}
 
     def fingerprint(self):
         docs = [(d["id"], d["status"], d["allow_cloud"]) for d in self.documents()]

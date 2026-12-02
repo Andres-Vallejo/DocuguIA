@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 — 2026-12-02
+
+- Project and document scope, document types and atomic metadata updates preserving cloud permissions.
+- Body-first lexical candidate ranking, bounded query expansion and location diversity.
+- Offline extractive answers for explicit quantities, durations and amounts in labeled rows; explicit totals only, with conflict detection.
+- Numerical quotation guard preserves decimal separators and signs; semantic entailment still requires review.
+- Asynchronous Gemini transport, fixed error messages and no automatic quota retries.
+- Extraction inspection, table cell views, paginated chunks, JSON query export and privacy-conscious timing traces.
+- Nine fictional investment/cross-domain documents and 40 scored development cases, separate from the original six examples.
+- Installable wheel with bundled assets, CLI, health check, Docker Compose and expanded CI configuration.
+- Local Windows validation: 82 tests pass. No new live Gemini, Docker or remote CI result is claimed.
+
 ## 0.2.0 — 2026-11-25
 
 - General document library with user-defined categories and preserved version/status filters.

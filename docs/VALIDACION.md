@@ -1,4 +1,16 @@
-# Validación de la versión 0.2.0
+# Validación observada
+
+## 0.3.0 — 2 de diciembre de 2026
+
+- Windows, Python 3.12.10: **82 pruebas aprobadas**, incluidos ámbitos por expediente/documento, cambios atómicos de permisos, cifras inventadas, signos/decimales, títulos repetidos, conflictos, generación/caché asíncrona simulada y solicitudes simultáneas mientras espera un proveedor simulado.
+- Evaluación local con corpus ficticio: **40/40 casos**, **32/32 valores de tablas**, **34/34 verificaciones de citas/ubicaciones**, recall@6 y MRR@6 de 1.0 en las 35 preguntas con evidencia identificada. Son casos de desarrollo utilizados para corregir el software, sin afirmación de exactitud general.
+- Interfaz probada en localhost con una biblioteca separada, sin clave: carga idempotente de nueve ejemplos, selección de Aurora, respuesta de total explícito con página/sección, celdas desplegables, inspección de extracción y descarga de consulta JSON. Consola sin errores durante ese recorrido.
+- Compilación Python y sintaxis JavaScript verificadas.
+- Wheel construido e instalado en un directorio separado del repositorio, reutilizando las dependencias del entorno de pruebas: interfaz y recursos estáticos disponibles, carga de 15 ejemplos, consulta con cita y 40 casos aprobados. Inspección del paquete: sin `.env`, bases de datos ni resultados locales. No se presenta como instalación de dependencias en un sistema operativo nuevo.
+- No se enviaron documentos de trabajo a Google en esta actualización. La nueva conexión asíncrona se verifica con transporte simulado; no se afirma una ejecución real de Gemini.
+- Docker no está instalado localmente. El Dockerfile/Compose y el trabajo de CI se han preparado; no se afirma que hayan ejecutado ni que la nueva versión ya esté validada remotamente en Linux.
+
+## Registro histórico: versión 0.2.0
 
 Entorno local: Windows, Python 3.12.10, 25 de noviembre de 2026.
 

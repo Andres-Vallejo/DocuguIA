@@ -1,0 +1,643 @@
+{
+  "generated_at": "2026-12-02T17:03:14.885179+00:00",
+  "version": "0.3.0",
+  "kind": "synthetic_development_evaluation",
+  "api_calls": 0,
+  "corpus_sha256": "2e118080e7316f1ea2c7b258791acd74a1176dfb99f6d18589afc08791d62b83",
+  "cases_sha256": "5e61d88e3ab2402bb343c2ebc07b0a2cf7e42110d6ff6e6bd9d8b347aa1b36f2",
+  "passed": 40,
+  "total": 40,
+  "retrieval": {
+    "cases": 35,
+    "recall_at_6": 1.0,
+    "mrr_at_6": 1.0
+  },
+  "explicit_table_answers": {
+    "cases": 32,
+    "correct": 32
+  },
+  "citation_and_location_checks": {
+    "cases": 34,
+    "passed": 34
+  },
+  "latency_ms": {
+    "median": 0,
+    "max": 16
+  },
+  "limitations": "Invented development cases, used during implementation; not held out, not a general accuracy estimate. Checks explicit values/scope and literal provenance, not Gemini generation or semantic entailment. DOCX page conversion and OCR are not evaluated here.",
+  "cases": [
+    {
+      "id": "A01",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 16,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A02",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A03",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "operacion.md",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A04",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A05",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A06",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A07",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A08",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A09",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A10",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A11",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A12",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 15,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A13",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A14",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A15",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A16",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A17",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A18",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A19",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "plazos.docx",
+        "cantidades_actual.pdf",
+        "plazos.docx",
+        "plazos.docx",
+        "plazos.docx",
+        "plazos.docx"
+      ]
+    },
+    {
+      "id": "A20",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "plazos.docx",
+        "presupuesto.csv",
+        "plazos.docx",
+        "plazos.docx",
+        "plazos.docx",
+        "plazos.docx"
+      ]
+    },
+    {
+      "id": "A21",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "plazos.docx",
+        "presupuesto.csv",
+        "plazos.docx",
+        "plazos.docx",
+        "plazos.docx",
+        "plazos.docx"
+      ]
+    },
+    {
+      "id": "A22",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "plazos.docx",
+        "presupuesto.csv",
+        "operacion.md",
+        "plazos.docx",
+        "plazos.docx",
+        "plazos.docx"
+      ]
+    },
+    {
+      "id": "A23",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "plazos.docx",
+        "plazos.docx",
+        "plazos.docx",
+        "plazos.docx",
+        "plazos.docx",
+        "plazos.docx"
+      ]
+    },
+    {
+      "id": "A24",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "presupuesto.csv",
+        "operacion.md",
+        "plazos.docx",
+        "cantidades_actual.pdf",
+        "presupuesto.csv",
+        "presupuesto.csv"
+      ]
+    },
+    {
+      "id": "A25",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "presupuesto.csv",
+        "plazos.docx",
+        "presupuesto.csv",
+        "presupuesto.csv",
+        "presupuesto.csv",
+        "presupuesto.csv"
+      ]
+    },
+    {
+      "id": "A26",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "presupuesto.csv",
+        "plazos.docx",
+        "presupuesto.csv",
+        "presupuesto.csv",
+        "presupuesto.csv",
+        "presupuesto.csv"
+      ]
+    },
+    {
+      "id": "A27",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "presupuesto.csv",
+        "plazos.docx",
+        "operacion.md",
+        "presupuesto.csv",
+        "presupuesto.csv",
+        "presupuesto.csv"
+      ]
+    },
+    {
+      "id": "A28",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "presupuesto.csv",
+        "presupuesto.csv",
+        "presupuesto.csv",
+        "presupuesto.csv",
+        "presupuesto.csv",
+        "operacion.md"
+      ]
+    },
+    {
+      "id": "A29",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 16,
+      "retrieved_files": [
+        "salud.csv",
+        "salud.csv"
+      ]
+    },
+    {
+      "id": "A30",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "salud.csv",
+        "salud.csv"
+      ]
+    },
+    {
+      "id": "A31",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "inventario_otro.csv"
+      ]
+    },
+    {
+      "id": "A32",
+      "passed": true,
+      "status": "answered",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_historico.csv"
+      ]
+    },
+    {
+      "id": "A33",
+      "passed": true,
+      "status": "conflict",
+      "rank": null,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_borrador.csv",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A34",
+      "passed": true,
+      "status": "conflict",
+      "rank": null,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_historico.csv",
+        "cantidades_actual.pdf",
+        "cantidades_borrador.csv",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A35",
+      "passed": true,
+      "status": "matches",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "operacion.md",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A36",
+      "passed": true,
+      "status": "matches",
+      "rank": null,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A37",
+      "passed": true,
+      "status": "matches",
+      "rank": null,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A38",
+      "passed": true,
+      "status": "insufficient",
+      "rank": null,
+      "failures": [],
+      "elapsed_ms": 16,
+      "retrieved_files": []
+    },
+    {
+      "id": "A39",
+      "passed": true,
+      "status": "matches",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "operacion.md",
+        "operacion.md",
+        "presupuesto.csv",
+        "plazos.docx",
+        "cantidades_actual.pdf"
+      ]
+    },
+    {
+      "id": "A40",
+      "passed": true,
+      "status": "matches",
+      "rank": 1,
+      "failures": [],
+      "elapsed_ms": 0,
+      "retrieved_files": [
+        "operacion.md",
+        "presupuesto.csv",
+        "cantidades_actual.pdf",
+        "presupuesto.csv",
+        "presupuesto.csv",
+        "presupuesto.csv"
+      ]
+    }
+  ]
+}
