@@ -11,6 +11,15 @@
 
 A local document assistant built with **Python, FastAPI, SQLite FTS5/BM25 and Gemini**. Organize manuals, reports, procurement files and tabular records by project and category. Answer explicit table questions without an API, or generate short Gemini answers with checked source identifiers, literal quotations and figures. The interface is in Spanish.
 
+## What's new in 0.3
+
+- **Scoped evidence:** filter by project, document, category and version before retrieval or cloud processing.
+- **Direct table answers without an API:** extract explicit quantities, durations and amounts, with page/section references and expandable labeled cells. Partial rows are not silently summed, and a national total is not treated as a regional quantity.
+- **Reviewable results:** inspect extracted content, compare conflicting values across versions and export a query with its filters and sources.
+- **Stronger engineering checks:** asynchronous provider requests, numerical quotation checks, timing traces, bundled wheel assets and reproducible offline evaluation.
+
+**Measured locally:** 82 automated tests and 40 synthetic development cases pass with zero real provider calls. The [recorded evaluation](evaluation/structured_baseline.json) includes per-case outcomes and corpus/case hashes; see the [evaluation methodology](docs/EVALUACION.md) for scope and limitations.
+
 ## Features
 
 - Project/document filters, custom categories, document types, families, versions and draft/current/historical states.
@@ -97,9 +106,12 @@ flowchart LR
     E --> S[(SQLite FTS5 / BM25)]
     Q[Question + project/document/category/version] --> S
     S --> L[Local source fragments]
+    L --> T{Explicit labeled table value?}
+    T -->|Yes| X[Extract value or show conflicting versions]
+    T -->|No| R[Inspect matching evidence]
     S --> P[Permitted fragments only]
     P --> G[Gemini structured JSON]
-    G --> V[Check source IDs and literal quotations]
+    G --> V[Check source IDs, literal quotations and numerals]
     V --> A[Direct answer + evidence + source links]
 ```
 
@@ -116,6 +128,17 @@ python -m app.cli doctor
 ```
 
 Use the activated environment or its Python executable. **82 automated tests pass locally on Windows** using synthetic documents and mocked providers. The expanded development evaluation passes **40/40 cases**, including **32/32 explicit table answers** and **34/34 literal citation/location checks**, with zero API calls. The original evaluation remains 10 checks plus 3 pending live-generation cases. These development cases were used during implementation; they are **not held out** and do not measure general RAG or Gemini accuracy. The linked [Windows/Ubuntu CI run](https://github.com/Andres-Vallejo/DocuguIA/actions/runs/45724743839) validates the older 0.2 release; 0.3 CI is configured but not yet run remotely.
+
+| Check | Observed result | Evidence |
+| --- | --- | --- |
+| Automated regression tests | 82 passed on Windows, Python 3.12.10 | [Tests](tests/) · [Validation record](docs/VALIDACION.md) |
+| Synthetic development scenarios | 40/40 passed, zero API calls | [Case results](evaluation/structured_baseline.json) · [Reference cases](evaluation/structured_cases.json) |
+| Explicit table values and scope | 32/32 correct in these examples | [Evaluation runner](evaluation/benchmark.py) |
+| Literal citations and expected locations | 34/34 passed where claims were produced | [Methodology and limits](docs/EVALUACION.md) |
+| Retrieval on 35 evidence-labeled questions | Recall@6 = 1.0; MRR@6 = 1.0 | [Recorded metrics](evaluation/structured_baseline.json) |
+| Installed wheel outside the checkout | UI, examples, query and evaluation passed | [Validation record](docs/VALIDACION.md) |
+
+These small development-set results are not an independent accuracy estimate. Real Gemini answer quality, semantic citation support and scanned-document OCR are outside this evaluation.
 
 Quotation validation confirms source identity, an exact substring and that claim numerals appear literally in the quote, including separators and signs. **It does not prove that the quote supports the generated claim.** A real figure can still be attributed to the wrong scope or unit. Review quantities, scope and conflicts in the original. See [evaluation plan](docs/EVALUACION.md) and [observed validation](docs/VALIDACION.md).
 
